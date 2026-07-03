@@ -1,0 +1,6 @@
+{
+  "name": "Portal 10P - Estratégia de Conteúdo com IA",
+  "description": "Arquitetura profissional e motor de inteligência híbrida para criação de estratégias de conteúdo sob medida utilizando o Método 10P.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
