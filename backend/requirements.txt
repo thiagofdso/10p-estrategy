@@ -1,0 +1,6 @@
+langchain-core
+langchain-openai
+langgraph
+sqlalchemy
+psycopg2-binary
+python-dotenv
