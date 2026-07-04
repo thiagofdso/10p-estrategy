@@ -14,11 +14,11 @@ from ..database.crud import salvar_objetivos_db
 
 def load_system_prompt() -> str:
     # Assuming standard execution from the root folder
-    prompt_path = Path("prompts/1 Objetivo.md")
+    prompt_path = Path("prompts/1_Objetivo_Chat.md")
     if prompt_path.exists():
         return prompt_path.read_text(encoding="utf-8")
     # Fallback to backend folder if running directly inside
-    prompt_path = Path("../prompts/1 Objetivo.md")
+    prompt_path = Path("../prompts/1_Objetivo_Chat.md")
     if prompt_path.exists():
         return prompt_path.read_text(encoding="utf-8")
     return "Você é um consultor de negócios estratégico ajudando a definir os objetivos da empresa."
@@ -33,7 +33,18 @@ def analyze_file_node(state: PipelineState, config: RunnableConfig) -> dict:
     app_config = get_app_config(config)
     llm = get_llm(app_config)
 
-    prompt = f"Por favor, crie um relatório sumarizado do diagnóstico deste arquivo para ajudar na definição de objetivos de negócio:\n\n{state['file_content']}"
+    # Load analysis prompt
+    prompt_path = Path("prompts/1_Objetivo_Analise.md")
+    if not prompt_path.exists():
+        prompt_path = Path("../prompts/1_Objetivo_Analise.md")
+
+    sys_prompt = ""
+    if prompt_path.exists():
+        sys_prompt = prompt_path.read_text(encoding="utf-8")
+    else:
+        sys_prompt = "Você é um analista de dados extraindo insights de diagnósticos."
+
+    prompt = f"{sys_prompt}\n\nCONTEÚDO DO ARQUIVO:\n{state['file_content']}"
 
     response = llm.invoke([HumanMessage(content=prompt)])
 
